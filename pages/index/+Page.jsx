@@ -435,6 +435,11 @@ export default function Page() {
         } catch { /* The switch still works for this page session. */
         }
     }
+    useEffect(() => {
+        const background = dark ? '#111111' : '#ffffff'
+        document.documentElement.style.backgroundColor = background
+        document.body.style.backgroundColor = background
+    }, [dark])
     const dropItem = (item) => {
         const categoryToPositions = {'Верх': ['top'], 'Низ': ['bottom'], 'Обувь': ['shoes'], 'Аксессуары': ['right']}
         const positions = categoryToPositions[item.type] || ['top']
