@@ -1,0 +1,1278 @@
+/* Clean lookbook layout based on the provided 1280 × 1086 reference. */
+.app-shell {
+    --page-bg: #fff;
+    --surface-bg: #fff;
+    --subtle-bg: #f7f7f7;
+    --page-text: #090909;
+    --page-muted: #7c7c7c;
+    --page-border: #dedede;
+    min-height: 100vh;
+    background: #fff !important;
+    color: #090909 !important;
+    font-family: 'DM Sans', Arial, sans-serif
+}
+
+.app-shell.theme-dark {
+    --page-bg: #111;
+    --surface-bg: #191919;
+    --subtle-bg: #202020;
+    --page-text: #f2f2f2;
+    --page-muted: #a3a3a3;
+    --page-border: #393939;
+    background: #111 !important;
+    color: #f2f2f2 !important
+}
+
+.app-shell .main-content {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--page-bg) !important;
+    color: var(--page-text) !important
+}
+
+.app-shell .topbar {
+    display: none
+}
+
+.app-shell .sidebar {
+    inset: 10px 10px auto auto;
+    width: 234px;
+    height: 354px;
+    padding: 10px;
+    background: var(--surface-bg) !important;
+    border: 1px solid var(--page-border) !important;
+    border-radius: 22px;
+    box-shadow: none;
+    z-index: 5;
+    overflow: hidden
+}
+
+.app-shell .sidebar .brand, .app-shell .sidebar .side-label, .app-shell .sidebar .nav-item, .app-shell .sidebar .sidebar-divider, .app-shell .weather-credit {
+    display: none
+}
+
+.user-panel-head {
+    height: 58px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--page-border);
+    font-size: 16px;
+    color: var(--page-text)
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    margin-top: -1px;
+    border-radius: 50%;
+    background: #ddd;
+    display: block
+}
+
+.theme-dark .user-avatar {
+    background: #424242
+}
+
+.app-shell .weather-card {
+    margin: 0;
+    height: 210px;
+    padding: 13px 10px 10px;
+    background: var(--surface-bg) !important;
+    border: 1px solid var(--page-border) !important;
+    border-radius: 12px;
+    color: var(--page-text) !important
+}
+
+.app-shell .weather-top {
+    color: var(--page-muted);
+    font-size: 11px;
+    letter-spacing: 0
+}
+
+.app-shell .weather-top svg {
+    display: none
+}
+
+.app-shell .weather-card > strong {
+    display: block;
+    font: 700 56px/1 'DM Sans', Arial, sans-serif;
+    margin: 12px 0 20px;
+    text-align: right;
+    color: var(--page-text)
+}
+
+.app-shell .weather-card > p, .app-shell .weather-line {
+    display: none
+}
+
+.app-shell .weather-city-form {
+    display: flex;
+    gap: 0;
+    align-items: center;
+    margin-top: 30px;
+    border: 1px solid var(--page-border);
+    border-radius: 24px;
+    overflow: hidden
+}
+
+.app-shell .weather-city-form input {
+    width: 0;
+    min-width: 0;
+    flex: 1;
+    height: 33px;
+    padding: 0 10px;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--page-text) !important;
+    font-size: 10px
+}
+
+.app-shell .weather-city-form button {
+    height: 33px;
+    padding: 0 13px;
+    border: 0 !important;
+    background: #050505 !important;
+    color: white !important;
+    font-size: 10px;
+    font-weight: 600
+}
+
+.panel-theme-toggle {
+    align-self: center;
+    margin: 15px auto 0;
+    width: 38px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--page-muted)
+}
+
+.app-shell .page-wrap {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 72px 72px 70px;
+    background: var(--page-bg) !important
+}
+
+.app-shell .welcome-row {
+    display: none
+}
+
+.app-shell .looks-section {
+    position: relative;
+    margin: 0 0 70px;
+    padding: 0;
+    border: 0
+}
+
+.app-shell .section-heading {
+    height: 42px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 22px
+}
+
+.app-shell .section-heading > div:first-child .eyebrow {
+    display: none
+}
+
+.app-shell .section-heading h2 {
+    font: 700 24px/1.2 'DM Sans', Arial, sans-serif;
+    color: var(--page-text);
+    margin: 0
+}
+
+.app-shell .look-heading-actions {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 8px
+}
+
+.app-shell .carousel-controls button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--page-border) !important;
+    background: var(--surface-bg) !important;
+    color: var(--page-text) !important;
+    border-radius: 50%
+}
+
+.app-shell .expand-looks {
+    display: none
+}
+
+.app-shell .look-track {
+    height: 410px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    padding: 0 0 2px;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain
+}
+
+.app-shell .look-track::-webkit-scrollbar {
+    display: none
+}
+
+.app-shell .look-track.expanded {
+    height: auto;
+    display: grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    align-items: start;
+    gap: 28px
+}
+
+.app-shell .look-card {
+    flex: 0 0 260px;
+    width: 260px;
+    max-width: 260px;
+    min-width: 260px;
+    padding: 0;
+    opacity: .62;
+    transform: scale(.88);
+    filter: blur(1.2px);
+    transition: transform .2s, opacity .2s, filter .2s;
+    cursor: pointer;
+    scroll-snap-align: center
+}
+
+.app-shell .look-card.is-featured {
+    flex-basis: 504px;
+    width: 504px;
+    max-width: 504px;
+    min-width: 504px;
+    opacity: 1;
+    transform: none;
+    filter: none
+}
+
+.app-shell .look-image {
+    height: 330px !important;
+    position: relative;
+    border: 8px solid #e4ddca;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e4ddca !important
+}
+
+.app-shell .look-card:not(.is-featured) .look-image {
+    height: 280px !important;
+    border-width: 6px;
+    border-radius: 18px
+}
+
+.app-shell .look-card-info {
+    position: absolute;
+    z-index: 2;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    display: block;
+    margin: 0;
+    padding: 13px 14px 12px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .76);
+    backdrop-filter: blur(14px);
+    color: #080808
+}
+
+.app-shell .look-card-info h3 {
+    margin: 0 0 5px;
+    font: 700 15px/1.2 'DM Sans', Arial, sans-serif;
+    color: #080808 !important
+}
+
+.app-shell .look-card-info p {
+    margin: 0;
+    font-size: 10px;
+    color: #333 !important
+}
+
+.app-shell .look-date, .app-shell .look-pieces {
+    display: none
+}
+
+.app-shell .look-season {
+    display: none
+}
+
+.app-shell .look-count {
+    left: 10px;
+    bottom: auto;
+    top: 10px;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, .68);
+    font-size: 9px
+}
+
+.app-shell .look-image .outfit-collage {
+    position: absolute;
+    inset: 0;
+    padding: 8px !important;
+    gap: 3px !important;
+    background: transparent !important
+}
+
+.app-shell .look-image .collage-backdrop {
+    background: transparent !important
+}
+
+.app-shell .look-image .collage-section {
+    padding: 3px !important
+}
+
+.app-shell .look-image .collage-section-title {
+    display: none
+}
+
+.app-shell .look-image .collage-section-items {
+    gap: 1px !important
+}
+
+.app-shell .look-image .collage-section-items .collage-item img {
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .16));
+    border-radius: 10px;
+}
+
+.app-shell .open-look {
+    width: 100%;
+    height: 50px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 28px;
+    background: #050505;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    justify-content: center
+}
+
+.app-shell .look-card:not(.is-featured) .open-look {
+    display: none
+}
+
+.app-shell .look-card:not(.is-featured) {
+    cursor: grab
+}
+
+.app-shell .look-card:not(.is-featured):active {
+    cursor: grabbing
+}
+
+.app-shell .look-card.is-featured {
+    cursor: pointer
+}
+
+.app-shell .look-card.is-chosen .open-look {
+    background: #050505;
+    color: #fff
+}
+
+.app-shell .look-card:focus-visible {
+    outline: 2px solid #0969da;
+    outline-offset: 5px;
+    border-radius: 16px
+}
+
+.app-shell .create-card {
+    position: absolute;
+    z-index: 3;
+    top: -59px;
+    right: 245px;
+    flex: 0 0 90px;
+    width: 90px;
+    min-width: 90px;
+    height: 32px;
+    align-self: center;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: #050505;
+    color: #fff;
+    font-size: 0
+}
+
+.app-shell .create-card > * {
+    display: none
+}
+
+.app-shell .create-card:after {
+    content: 'add outfit';
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff
+}
+
+.app-shell .track-footer {
+    display: none
+}
+
+.app-shell .closet-section {
+    margin: 82px 0 0;
+    padding: 0;
+    border: 0
+}
+
+.app-shell .closet-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 26px
+}
+
+.app-shell .closet-heading .eyebrow {
+    display: none
+}
+
+.app-shell .closet-heading h2 {
+    font: 700 24px/1.2 'DM Sans', Arial, sans-serif;
+    margin: 0;
+    color: var(--page-text)
+}
+
+.app-shell .closet-heading h2 span {
+    font: 500 13px 'DM Sans';
+    color: var(--page-muted)
+}
+
+.app-shell .add-closet {
+    height: 34px;
+    padding: 0 18px;
+    border: 0 !important;
+    border-radius: 24px;
+    background: #050505 !important;
+    color: #fff !important;
+    font-size: 11px
+}
+
+.app-shell .filter-row {
+    margin-bottom: 20px
+}
+
+.app-shell .category-tabs button, .app-shell .filter-tools {
+    border-color: var(--page-border)
+}
+
+.app-shell .closet-grid {
+    grid-template-columns:repeat(4, minmax(0, 222px));
+    justify-content: start;
+    gap: 30px
+}
+
+.app-shell .closet-item {
+    min-width: 0;
+    position: relative
+}
+
+.app-shell .closet-photo {
+    height: 289px !important;
+    border: 1px solid var(--page-border);
+    border-radius: 20px;
+    background: #fff !important
+}
+
+.app-shell .closet-photo > img {
+    object-fit: contain;
+    padding: 7px
+}
+
+.app-shell .item-type {
+    display: none
+}
+
+.app-shell .item-actions {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    top: auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: blur(12px)
+}
+
+.app-shell .item-actions button {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #d6d6d6 !important;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .8) !important;
+    color: #111 !important
+}
+
+.app-shell .item-actions button:first-child {
+    display: none
+}
+
+.app-shell .closet-item-info {
+    position: absolute;
+    left: 20px;
+    right: 78px;
+    bottom: 18px;
+    z-index: 2;
+    pointer-events: none
+}
+
+.app-shell .closet-item-info strong {
+    font-size: 12px;
+    color: #111
+}
+
+.app-shell .closet-item-info > span {
+    display: none
+}
+
+.app-shell .filter-tools {
+    display: flex
+}
+
+.app-shell .editor-modal, .app-shell .look-detail-modal, .app-shell .add-modal {
+    background: var(--surface-bg) !important;
+    color: var(--page-text) !important;
+    border-color: var(--page-border) !important
+}
+
+.theme-dark .look-card-info {
+    background: rgba(25, 25, 25, .82);
+    border-color: #555;
+    color: #fff
+}
+
+.theme-dark .look-card-info h3, .theme-dark .closet-item-info strong {
+    color: #fff !important
+}
+
+.theme-dark .look-card-info p {
+    color: #ddd !important
+}
+
+.theme-dark .closet-photo {
+    background: #191919 !important
+}
+
+.theme-dark .item-actions {
+    background: rgba(25, 25, 25, .84);
+    border-color: #444
+}
+
+.theme-dark .item-actions button {
+    background: #222 !important;
+    color: #fff !important;
+    border-color: #555 !important
+}
+
+@media (max-width: 1100px) {
+    .app-shell .page-wrap {
+        padding-left: 42px;
+        padding-right: 42px
+    }
+
+    .app-shell .sidebar {
+        width: 210px
+    }
+
+    .app-shell .closet-grid {
+        grid-template-columns:repeat(3, minmax(0, 222px));
+        gap: 22px
+    }
+}
+
+@media (max-width: 760px) {
+    .app-shell .sidebar {
+        position: relative;
+        inset: auto;
+        width: auto;
+        height: auto;
+        margin: 10px 12px 0;
+        padding: 9px;
+        border-radius: 18px
+    }
+
+    .app-shell .user-panel-head {
+        height: 44px;
+        align-items: center;
+        padding: 0 3px 7px
+    }
+
+    .app-shell .user-avatar {
+        width: 34px;
+        height: 34px
+    }
+
+    .app-shell .weather-card {
+        height: auto;
+        padding: 10px
+    }
+
+    .app-shell .weather-card > strong {
+        font-size: 34px;
+        margin: 6px 0
+    }
+
+    .app-shell .weather-city-form {
+        margin-top: 8px
+    }
+
+    .app-shell .panel-theme-toggle {
+        position: absolute;
+        right: 12px;
+        top: 3px;
+        margin: 0
+    }
+
+    .app-shell .page-wrap {
+        padding: 30px 18px 48px
+    }
+
+    .app-shell .look-track {
+        height: 390px;
+        justify-content: flex-start;
+        gap: 20px
+    }
+
+    .app-shell .look-card {
+        flex-basis: 230px;
+        width: 230px;
+        min-width: 230px
+    }
+
+    .app-shell .look-card.is-featured {
+        flex-basis: 270px;
+        width: 270px;
+        min-width: 270px
+    }
+
+    .app-shell .look-image {
+        height: 300px !important
+    }
+
+    .app-shell .look-card:not(.is-featured) .look-image {
+        height: 260px !important
+    }
+
+    .app-shell .closet-section {
+        margin-top: 48px
+    }
+
+    .app-shell .closet-grid {
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        gap: 14px
+    }
+
+    .app-shell .closet-photo {
+        height: clamp(210px, 62vw, 289px) !important
+    }
+
+    .app-shell .filter-row {
+        display: block
+    }
+
+    .app-shell .filter-tools {
+        margin-top: 12px
+    }
+
+    .app-shell .look-heading-actions {
+        right: -2px
+    }
+
+    .app-shell .carousel-controls {
+        display: none
+    }
+}
+
+@media (max-width: 420px) {
+    .app-shell .closet-grid {
+        gap: 10px
+    }
+
+    .app-shell .closet-photo {
+        height: 220px !important
+    }
+
+    .app-shell .closet-heading h2 {
+        font-size: 20px
+    }
+
+    .app-shell .add-closet {
+        padding: 0 11px
+    }
+}
+
+/* Match the reference outfit carousel: one title, center card, select and add actions. */
+.app-shell .section-heading {
+    height: 42px;
+    margin: 0 0 22px
+}
+
+.app-shell .section-heading h2 {
+    font-size: 24px
+}
+
+.app-shell .look-track {
+    position: relative;
+    justify-content: flex-start;
+    padding: 0 max(24px, calc((100% - 304px) / 2)) 2px;
+    scroll-padding-inline: 50%;
+    scroll-behavior: smooth;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch
+}
+
+.app-shell .create-card {
+    top: -9px;
+    right: 245px;
+    width: 90px;
+    min-width: 90px;
+    height: 32px;
+    border-radius: 22px;
+    box-shadow: none
+}
+
+.app-shell .create-card:after {
+    content: 'add outfit';
+    font-size: 10px
+}
+
+.app-shell .look-count {
+    display: none
+}
+
+.app-shell .outfit-item-list {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding-left: 14px;
+    color: #303030;
+    font-size: 10px;
+    line-height: 1.2
+}
+
+.app-shell .outfit-item-list li {
+    padding-left: 0
+}
+
+.app-shell.theme-dark .outfit-item-list {
+    color: #e1e1e1
+}
+
+.app-shell.theme-dark .look-card-info {
+    background: rgba(25, 25, 25, .86);
+    border-color: #555;
+    color: #fff
+}
+
+.app-shell.theme-dark .look-card-info h3 {
+    color: #fff !important
+}
+
+.app-shell.theme-dark .look-card-info p {
+    color: #ddd !important
+}
+
+.app-shell .look-card:not(.is-featured) .look-card-info {
+    display: none
+}
+
+.app-shell .look-card.is-featured .look-card-info {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 12px 14px 11px
+}
+
+.app-shell .look-card.is-featured .look-card-info h3 {
+    margin-bottom: 7px
+}
+
+.app-shell .look-card.is-featured .open-look {
+    margin-top: 14px
+}
+
+/* Shared modal shell so outfit, wardrobe and item dialogs feel like one system. */
+.app-shell .modal-backdrop {
+    background: rgba(20, 20, 20, .42);
+    backdrop-filter: blur(5px);
+    padding: 24px
+}
+
+.app-shell .editor-modal, .app-shell .look-detail-modal, .app-shell .add-modal {
+    border: 1px solid var(--page-border) !important;
+    border-radius: 20px !important;
+    background: var(--surface-bg) !important;
+    color: var(--page-text) !important;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .2) !important
+}
+
+.app-shell .editor-modal {
+    width: min(1120px, 96vw);
+    padding: 28px 30px 26px
+}
+
+.app-shell .look-detail-modal {
+    width: min(920px, 94vw);
+    max-height: 92vh;
+    overflow-y: auto
+}
+
+.app-shell .add-modal {
+    width: min(500px, 94vw);
+    padding: 26px
+}
+
+.app-shell .editor-header h2, .app-shell .add-modal h2, .app-shell .detail-content h2 {
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    color: var(--page-text)
+}
+
+.app-shell .close-button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--page-border) !important;
+    border-radius: 50%;
+    background: var(--surface-bg) !important;
+    color: var(--page-text) !important
+}
+
+.app-shell .detail-close {
+    right: 18px;
+    top: 18px
+}
+
+.app-shell.theme-dark .modal-backdrop {
+    background: rgba(0, 0, 0, .64)
+}
+
+@media (max-width: 760px) {
+    .app-shell .look-track {
+        height: 390px;
+        padding-inline: calc((100% - 270px) / 2);
+        justify-content: flex-start
+    }
+
+    .app-shell .create-card {
+        right: 4px;
+        top: -50px
+    }
+
+    .app-shell .editor-modal {
+        padding: 20px 16px
+    }
+
+    .app-shell .look-detail-modal {
+        width: 96vw
+    }
+
+    .app-shell .add-modal {
+        width: 94vw;
+        padding: 20px
+    }
+}
+
+/* Outfit cards use the item photography to build their own color surface. */
+.app-shell .section-heading {
+    justify-content: center;
+    /*width: 95%;*/
+}
+
+.app-shell .section-heading .create-card {
+    margin: 0 100px;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 116px;
+    min-width: 116px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: #000 !important;
+    color: #fff !important;
+    font-size: 0;
+    box-shadow: none
+}
+
+.app-shell .section-heading .create-card:after {
+    content: 'add outfit';
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff
+}
+
+.app-shell .look-track .create-card {
+    display: none
+}
+
+.app-shell .look-card {
+    position: relative;
+    overflow: visible;
+    filter: none
+}
+
+.app-shell .look-card-info {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 64px;
+    z-index: 2;
+    width: auto;
+    max-width: calc(100% - 20px);
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden
+}
+
+.app-shell .look-card-info h3 {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.app-shell .look-card:not(.is-featured) .look-card-info {
+    display: block
+}
+
+.app-shell .look-card:not(.is-featured) .look-card-info {
+    bottom: 10px
+}
+
+.app-shell .look-card:not(.is-featured) .look-image {
+    background: color-mix(in srgb, var(--outfit-dominant, #ded8ca) 26%, #fff) !important;
+    border-color: color-mix(in srgb, var(--outfit-dominant, #ded8ca) 30%, #fff)
+}
+
+.app-shell .look-image {
+    background: color-mix(in srgb, var(--outfit-dominant, #ded8ca) 26%, #fff) !important;
+    border-color: color-mix(in srgb, var(--outfit-dominant, #ded8ca) 30%, #fff)
+}
+
+.app-shell .collage-item {
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--photo-dominant, #dedede) 18%, #fff)
+}
+
+.app-shell .look-card img, .app-shell .closet-item img, .app-shell .detail-piece-section img, .app-shell .editor-item img, .app-shell .dropped-img {
+    border-radius: 10px
+}
+
+.app-shell .closet-photo {
+    background: color-mix(in srgb, var(--photo-dominant, #e8e8e8) 22%, #fff) !important
+}
+
+.app-shell .closet-photo.has-custom-photo {
+    background: color-mix(in srgb, var(--photo-dominant, #e8e8e8) 22%, #fff) !important
+}
+
+.app-shell .detail-composition {
+    background: color-mix(in srgb, var(--outfit-dominant, #dedede) 18%, #fff) !important
+}
+
+.app-shell .shadow {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .28))
+}
+
+.app-shell.theme-dark .look-image {
+    background: color-mix(in srgb, var(--outfit-dominant, #444) 26%, #191919) !important;
+    border-color: color-mix(in srgb, var(--outfit-dominant, #444) 30%, #191919)
+}
+
+.app-shell.theme-dark .closet-photo, .app-shell.theme-dark .closet-photo.has-custom-photo {
+    background: color-mix(in srgb, var(--photo-dominant, #444) 24%, #191919) !important
+}
+
+.app-shell.theme-dark .detail-composition {
+    background: color-mix(in srgb, var(--outfit-dominant, #444) 18%, #191919) !important
+}
+
+.app-shell.theme-dark .collage-item {
+    background: color-mix(in srgb, var(--photo-dominant, #444) 20%, #191919)
+}
+
+.app-shell.theme-dark .shadow {
+    background: linear-gradient(180deg, rgba(0, 0, 0, .14), rgba(0, 0, 0, .34))
+}
+
+@media (max-width: 760px) {
+    .app-shell .section-heading .create-card {
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 104px;
+        min-width: 104px;
+        height: 38px
+    }
+
+    .app-shell .section-heading h2 {
+        font-size: 20px
+    }
+
+    .app-shell .look-card-info {
+        bottom: 64px
+    }
+}
+
+/* Outfit composition: lower pieces fill the left half, top and accessories layer on the right. */
+.app-shell .look-image .outfit-collage {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    padding: 0 !important;
+    isolation: isolate
+}
+
+.app-shell .look-image .collage-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: transparent !important
+}
+
+.app-shell .look-image .collage-section {
+    position: absolute;
+    display: block;
+    overflow: visible !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important
+}
+
+.app-shell .look-image .collage-section-title {
+    display: none !important
+}
+
+.app-shell .look-image .collage-section-items {
+    position: absolute;
+    inset: 0;
+    display: block;
+    min-height: 0;
+    padding: 0 !important;
+    overflow: visible !important
+}
+
+.app-shell .look-image .collage-section-lower {
+    left: 1%;
+    top: 3%;
+    width: 52%;
+    height: 94%;
+    z-index: 1
+}
+
+.app-shell .look-image .collage-section-upper {
+    left: 46%;
+    top: 2%;
+    width: 51%;
+    height: 56%;
+    z-index: 2
+}
+
+.app-shell .look-image .collage-section-accessories {
+    left: 53%;
+    top: 24%;
+    width: 44%;
+    height: 50%;
+    z-index: 3
+}
+
+.app-shell .look-image .collage-item {
+    position: absolute !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent !important;
+    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .18));
+}
+
+.app-shell .look-image .collage-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 50px;
+    mix-blend-mode: multiply
+}
+
+.app-shell .look-image .collage-piece-bottom {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1
+}
+
+.app-shell .look-image .collage-piece-shoe {
+    right: -2%;
+    bottom: 40%;
+    width: 76%;
+    height: 34%;
+    z-index: 4
+}
+
+.app-shell .look-image .collage-piece-top {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2
+}
+
+.app-shell .look-image .collage-piece-accessory {
+    right: 0;
+    top: 0;
+    width: 78%;
+    height: 72%;
+    z-index: 3
+}
+
+.app-shell .look-image .collage-piece-accessory:nth-child(2) {
+    left: 0;
+    right: auto;
+    top: 26%;
+    width: 68%;
+    height: 58%;
+    z-index: 4
+}
+
+.app-shell .look-image .collage-piece-accessory:nth-child(3) {
+    right: -2%;
+    top: 14%;
+    width: 60%;
+    height: 55%;
+    z-index: 5
+}
+
+.app-shell .look-image .collage-section-upper .collage-piece-top:nth-child(2) {
+    left: 24%;
+    top: 14%;
+    width: 74%;
+    height: 76%;
+    z-index: 3
+}
+
+.app-shell .look-image .collage-section-upper .collage-piece-top:nth-child(3) {
+    left: 0;
+    top: 28%;
+    width: 68%;
+    height: 64%;
+    z-index: 4
+}
+
+.app-shell.theme-dark .look-image .collage-piece-bottom img, .app-shell.theme-dark .look-image .collage-piece-shoe img, .app-shell.theme-dark .look-image .collage-piece-top img, .app-shell.theme-dark .look-image .collage-piece-accessory img {
+    mix-blend-mode: normal
+}
+
+@media (max-width: 760px) {
+    .app-shell .look-image .collage-section-lower {
+        left: 1%;
+        width: 51%
+    }
+
+    .app-shell .look-image .collage-section-upper {
+        left: 44%;
+        width: 54%
+    }
+
+    .app-shell .look-image .collage-section-accessories {
+        left: 53%;
+        width: 44%
+    }
+
+    .app-shell .look-image .collage-piece-shoe {
+        width: 78%;
+        height: 32%
+    }
+}
+
+.app-shell .look-card {
+    padding: 0
+}
+
+.app-shell .look-card.is-featured .look-card-info {
+    left: 10px;
+    right: 10px;
+    bottom: 74px;
+    width: auto;
+    max-width: calc(100% - 20px)
+}
+
+.app-shell .look-image .collage-section-accessories {
+    z-index: 6
+}
+
+.app-shell .look-image .collage-piece-shoe {
+    left: auto;
+    right: -2%;
+    top: auto;
+    bottom: -10%;
+    width: 100%;
+    height: 80%;
+    z-index: 8
+}
+
+@media (max-width: 760px) {
+    .app-shell .look-image .collage-piece-shoe {
+        right: -2%;
+        top: -10%;
+        bottom: auto;
+        width: 100%;
+        height: 80%
+    }
+}
+
+.app-shell .look-card.is-featured .look-image {
+    height: auto !important;
+    aspect-ratio: 304 / 330
+}
+
+.app-shell .look-track {
+    height: 635px
+}
+
+@media (max-width: 760px) {
+    .app-shell .look-track {
+        height: 390px
+    }
+}

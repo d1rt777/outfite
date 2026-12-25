@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import {defineConfig} from 'vite'
 import react from '@vitejs/plugin-react'
 import vike from 'vike/plugin'
 
@@ -6,4 +6,4 @@ const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1]
 const isUserOrOrganizationSite = repositoryName?.endsWith('.github.io')
 const base = repositoryName && !isUserOrOrganizationSite ? `/${repositoryName}/` : '/'
 
-export default defineConfig({ base, plugins: [react(), vike()] })
+export default defineConfig({base, plugins: [react(), vike()]})
