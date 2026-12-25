@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useRef, useState} from 'react'
+import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import './redesign.css'
 import {
     ArrowRight,
@@ -25,6 +25,7 @@ const initialItems = []
 const stockItemIds = new Set([1, 2, 3, 4, 5, 6, 7, 8])
 const photo = (id, w = 640) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`
 const itemPhoto = (item, w = 640) => item.imageData || photo(item.image, w)
+const imageColorCache = new Map()
 
 function dominantImageColor(image) {
     try {
@@ -60,7 +61,13 @@ function dominantImageColor(image) {
 
 function applyImageBackdrop(event) {
     const image = event.currentTarget
-    const color = dominantImageColor(image)
+    const source = image.currentSrc || image.src
+    const cacheKey = source.startsWith('data:') ? source : source.replace(/([?&])w=\d+/, '$1w=*')
+    let color = imageColorCache.get(cacheKey)
+    if (!imageColorCache.has(cacheKey)) {
+        color = dominantImageColor(image)
+        imageColorCache.set(cacheKey, color)
+    }
     if (!color) return
     image.closest('.collage-item, .closet-photo, .editor-item, .detail-piece-section article')?.style.setProperty('--photo-dominant', color)
     const collage = image.closest('.outfit-collage')
@@ -161,35 +168,30 @@ async function saveLookbookState(items, looks) {
     })
 }
 
-function LookCard({look, items, onClick, onChoose, featured = false, chosen = false}) {
-    const pieces = look.items.map(id => items.find(i => i.id === id)).filter(Boolean)
+const LookCard = memo(function LookCard({look, items, onClick, onChoose, featured = false, chosen = false}) {
+    const pieces = useMemo(() => look.items.map(id => items.find(i => i.id === id)).filter(Boolean), [look.items, items])
     return <article data-look-id={look.id} className={`look-card ${featured ? 'is-featured' : ''} ${chosen ? 'is-chosen' : ''}`}
-                    onClick={onClick} role="button" tabIndex={0}
+                    onClick={() => onClick(look)} role="button" tabIndex={0}
                     onKeyDown={event => {
                         if (event.key === 'Enter' || event.key === ' ') {
                             event.preventDefault();
-                            onClick()
+                            onClick(look)
                         }
                     }}>
-        <div className={`look-image ${look.background}`}><OutfitCollage pieces={pieces}/><span
-            className="look-season"><CloudSun size={13}/>{look.season}</span><span
-            className="look-count">0{pieces.length} вещи</span></div>
+        <div className={`look-image ${look.background}`}><OutfitCollage pieces={pieces} priority={featured}/></div>
         <div className="look-card-info">
             <h3>{look.title}</h3>
             <ul className="outfit-item-list">{pieces.slice(0, 4).map(item => <li key={item.id}>{item.name}</li>)}</ul>
         </div>
-        <div className="look-pieces">{pieces.map(item => <img key={item.id} src={itemPhoto(item, 100)}
-                                                              alt={item.name}/>)}<span
-            className="piece-label">{pieces.map(i => i.name.split(' ')[0].toLowerCase()).join(' · ')}</span></div>
         <button className="open-look" onClick={e => {
             e.stopPropagation();
-            onChoose()
+            onChoose(look)
         }}>{chosen ? 'Выбранный образ' : 'Выбрать образ'} <ArrowRight size={13}/></button>
         {!featured && <div className="shadow" aria-hidden="true"/>}
     </article>
-}
+})
 
-function OutfitCollage({pieces}) {
+const OutfitCollage = memo(function OutfitCollage({pieces, priority = true}) {
     const sections = [
         {key: 'upper', title: 'Верх', types: ['Верх']},
         {key: 'lower', title: 'Низ', types: ['Низ']},
@@ -204,11 +206,12 @@ function OutfitCollage({pieces}) {
                     item.type === 'Обувь' ? 'collage-piece-shoe' :
                         item.type === 'Верх' ? 'collage-piece-top' : 'collage-piece-accessory'
                 return <div className={`collage-item ${itemPosition}`} key={item.id}>
-                    <img crossOrigin="anonymous" onLoad={applyImageBackdrop} src={itemPhoto(item, 600)} alt={item.name}/>
+                    <img crossOrigin="anonymous" loading={priority ? 'eager' : 'lazy'} decoding="async"
+                         onLoad={applyImageBackdrop} src={itemPhoto(item, 600)} alt={item.name}/>
                 </div>
             })}</div>
         </div>)}</div>
-}
+})
 
 function LookPieceSections({pieces}) {
     const sections = [
@@ -220,7 +223,8 @@ function LookPieceSections({pieces}) {
                                                                               key={section.title}>
         <h3>{section.title}</h3>
         <div>{pieces.filter(item => section.types.includes(item.type)).map(item => <article key={item.id}><img
-            crossOrigin="anonymous" onLoad={applyImageBackdrop} src={itemPhoto(item, 180)} alt=""/><span>{item.name}</span><small>{item.type}</small>
+            crossOrigin="anonymous" loading="lazy" decoding="async" onLoad={applyImageBackdrop}
+            src={itemPhoto(item, 180)} alt=""/><span>{item.name}</span><small>{item.type}</small>
         </article>)}{!pieces.some(item => section.types.includes(item.type)) &&
             <p className="empty-piece-section">Пока нет вещей</p>}</div>
     </section>)}</div>
@@ -272,29 +276,48 @@ export default function Page() {
     const [editingLook, setEditingLook] = useState(null)
     const [selectedLook, setSelectedLook] = useState(null)
     const [activeLookId, setActiveLookId] = useState(null)
+    const activeLookIdRef = useRef(activeLookId)
+    activeLookIdRef.current = activeLookId
     const [chosenLookId, setChosenLookId] = useState(null)
     const scrollRef = useRef(null)
+    const activeLookFrameRef = useRef(null)
     const hasCenteredLooksRef = useRef(false)
     const filtered = useMemo(() => items.filter(i => (category === 'Все вещи' || i.type === category) && (color === 'Все' || i.color === color) && i.name.toLowerCase().includes(query.toLowerCase())), [items, category, color, query])
     const updateActiveLook = () => {
-        const track = scrollRef.current
-        if (!track) return
-        const center = track.getBoundingClientRect().left + track.clientWidth / 2
-        const cards = [...track.querySelectorAll('.look-card')]
-        if (!cards.length) return
-        const centered = cards.reduce((best, card) => {
-            const rect = card.getBoundingClientRect()
-            const distance = Math.abs(rect.left + rect.width / 2 - center)
-            return distance < best.distance ? {card, distance} : best
-        }, {card: null, distance: Infinity})
-        if (centered.card) setActiveLookId(Number(centered.card.dataset.lookId))
+        if (activeLookFrameRef.current !== null) return
+        activeLookFrameRef.current = requestAnimationFrame(() => {
+            activeLookFrameRef.current = null
+            const track = scrollRef.current
+            if (!track) return
+            const center = track.getBoundingClientRect().left + track.clientWidth / 2
+            const cards = track.querySelectorAll('.look-card')
+            let closestId = null
+            let shortestDistance = Infinity
+            for (const card of cards) {
+                const rect = card.getBoundingClientRect()
+                const distance = Math.abs(rect.left + rect.width / 2 - center)
+                if (distance < shortestDistance) {
+                    closestId = Number(card.dataset.lookId)
+                    shortestDistance = distance
+                }
+            }
+            if (closestId !== null) setActiveLookId(current => current === closestId ? current : closestId)
+        })
     }
-    const centerLook = (lookId) => {
+    const centerLook = useCallback((lookId) => {
         const track = scrollRef.current
-        const card = track?.querySelector(`[data-look-id="${lookId}"]`)
+        const card = track?.querySelector('[data-look-id="' + lookId + '"]')
         if (!track || !card) return
         card.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'})
-    }
+    }, [])
+    const activateLook = useCallback(look => {
+        if (look.id === activeLookIdRef.current) setSelectedLook(look)
+        else centerLook(look.id)
+    }, [centerLook])
+    const chooseLook = useCallback(look => setChosenLookId(look.id), [])
+    useEffect(() => () => {
+        if (activeLookFrameRef.current !== null) cancelAnimationFrame(activeLookFrameRef.current)
+    }, [])
     useEffect(() => {
         if (!looks.length) {
             hasCenteredLooksRef.current = false
@@ -662,8 +685,8 @@ export default function Page() {
                         {looks.map(look => <LookCard key={look.id} look={look} items={items}
                                                                       featured={look.id === activeLookId}
                                                                       chosen={look.id === chosenLookId}
-                                                                      onClick={() => look.id === activeLookId ? setSelectedLook(look) : centerLook(look.id)}
-                                                                      onChoose={() => setChosenLookId(look.id)}/>)}
+                                                                      onClick={activateLook}
+                                                                      onChoose={chooseLook}/>)}
                     </div>
                 </section>
                 <section className="closet-section" id="closet">
@@ -689,7 +712,8 @@ export default function Page() {
                         className="closet-item" key={item.id} draggable
                         onDragStart={e => e.dataTransfer.setData('text/plain', String(item.id))}>
                         <div className={`closet-photo ${item.imageData ? 'has-custom-photo' : ''}`}><img
-                            crossOrigin="anonymous" onLoad={applyImageBackdrop} src={itemPhoto(item, 330)} alt={item.name}/><span className="item-type">{item.type}</span>
+                            crossOrigin="anonymous" loading="lazy" decoding="async" onLoad={applyImageBackdrop}
+                            src={itemPhoto(item, 330)} alt={item.name}/><span className="item-type">{item.type}</span>
                             <div className="item-actions">
                                 <button disabled={processingItem === item.id} onClick={e => {
                                     e.stopPropagation();
@@ -750,7 +774,8 @@ export default function Page() {
                                                                                  onDragStart={e => e.dataTransfer.setData('text/plain', String(item.id))}
                                                                                  className="editor-item" key={item.id}
                                                                                  onClick={() => dropItem(item)}><img
-                            crossOrigin="anonymous" onLoad={applyImageBackdrop} src={itemPhoto(item, 150)} alt=""/><span>{item.name}</span><small>{item.type}</small>
+                            crossOrigin="anonymous" loading="lazy" decoding="async" onLoad={applyImageBackdrop}
+                            src={itemPhoto(item, 150)} alt=""/><span>{item.name}</span><small>{item.type}</small>
                         </div>)}</div>
                         <button className="editor-add-item" onClick={openAddItem}><Plus size={14}/>Добавить вещь
                         </button>

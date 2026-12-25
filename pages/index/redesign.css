@@ -1276,3 +1276,69 @@
         height: 390px
     }
 }
+
+.app-shell .look-card {
+    transition: opacity .14s ease, transform .14s ease
+}
+
+.app-shell .shadow {
+    backdrop-filter: blur(2px)
+}
+
+.app-shell .look-image .collage-item {
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .14))
+}
+
+@media (max-width: 760px) {
+    .app-shell .look-card.is-featured {
+        flex: 0 0 min(86vw, 490px);
+        width: min(86vw, 490px);
+        min-width: min(86vw, 490px)
+    }
+
+    .app-shell .look-track {
+        height: clamp(490px, calc(93.4vw + 88px), 620px);
+        padding-inline: max(6px, calc(50% - min(245px, 43vw)))
+    }
+
+    .app-shell .look-image .collage-piece-shoe {
+        right: 0;
+        top: -6%;
+        bottom: auto;
+        width: 90%;
+        height: 64%
+    }
+
+    .app-shell .look-image .collage-piece-accessory {
+        width: 68%;
+        height: 58%
+    }
+
+    .app-shell .look-image .collage-piece-accessory:nth-child(2) {
+        width: 58%;
+        height: 50%;
+        top: 24%
+    }
+
+    .app-shell .look-image .collage-piece-accessory:nth-child(3) {
+        width: 52%;
+        height: 48%;
+        top: 12%
+    }
+}
+
+/* Large garment photos stay still on hover to avoid costly full-image transforms. */
+.app-shell .look-card:hover .collage-item,
+.app-shell .look-card:hover .collage-item img,
+.app-shell .look-card:hover .look-image img,
+.app-shell .closet-item:hover .closet-photo img {
+    transform: none !important;
+    transition: none !important
+}
+
+.app-shell .collage-item,
+.app-shell .collage-item img,
+.app-shell .look-image img,
+.app-shell .closet-photo img {
+    transition: none !important
+}
